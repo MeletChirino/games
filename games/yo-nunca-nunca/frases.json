@@ -46,6 +46,7 @@
     {
       "id": "p001",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca me he quedado dormido viendo una película.",
         "en": "Never have I ever fallen asleep while watching a movie.",
@@ -55,6 +56,7 @@
     {
       "id": "p002",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he fingido entender una instrucción y luego he pedido que me la expliquen otra vez.",
         "en": "Never have I ever pretended to understand instructions and then asked someone to explain them again.",
@@ -64,6 +66,7 @@
     {
       "id": "p003",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca me he reído en el momento menos oportuno.",
         "en": "Never have I ever laughed at the worst possible moment.",
@@ -73,6 +76,7 @@
     {
       "id": "p004",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he puesto una alarma para una siesta y me he quedado dormido después de que sonara.",
         "en": "Never have I ever set an alarm for a nap and slept right through it.",
@@ -82,6 +86,7 @@
     {
       "id": "p005",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he buscado mi teléfono mientras lo tenía en la mano.",
         "en": "Never have I ever looked for my phone while it was in my hand.",
@@ -91,6 +96,7 @@
     {
       "id": "p006",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he comido directamente del envase en vez de servirme una porción.",
         "en": "Never have I ever eaten straight from the container instead of serving myself a portion.",
@@ -100,6 +106,7 @@
     {
       "id": "p007",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he dicho que no tenía hambre y después he picado algo de todos modos.",
         "en": "Never have I ever said I wasn’t hungry and then snacked anyway.",
@@ -109,6 +116,7 @@
     {
       "id": "p008",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he quemado una tostada mientras intentaba prepararla.",
         "en": "Never have I ever burned toast while trying to make it.",
@@ -118,6 +126,7 @@
     {
       "id": "p009",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he probado comida del plato de otra persona sin preguntarle.",
         "en": "Never have I ever tried food from someone else’s plate without asking.",
@@ -127,6 +136,7 @@
     {
       "id": "p010",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he pedido lo mismo de siempre en un restaurante porque no lograba decidirme.",
         "en": "Never have I ever ordered my usual dish because I couldn’t make up my mind.",
@@ -136,6 +146,7 @@
     {
       "id": "p011",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he llegado tarde por confundirme con la hora de una cita.",
         "en": "Never have I ever been late because I mixed up the time of an appointment.",
@@ -145,6 +156,7 @@
     {
       "id": "p012",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca me he perdido en un lugar que ya conocía.",
         "en": "Never have I ever gotten lost somewhere I already knew.",
@@ -154,6 +166,7 @@
     {
       "id": "p013",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he llevado de viaje cosas que al final no he usado.",
         "en": "Never have I ever packed things for a trip that I never ended up using.",
@@ -163,6 +176,7 @@
     {
       "id": "p014",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he usado un mapa para llegar a un lugar que estaba muy cerca.",
         "en": "Never have I ever used a map to get somewhere that was really close by.",
@@ -172,6 +186,7 @@
     {
       "id": "p015",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he sacado más fotos de la comida que del paisaje durante un viaje.",
         "en": "Never have I ever taken more photos of the food than the scenery on a trip.",
@@ -181,6 +196,7 @@
     {
       "id": "p016",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he enviado un mensaje en la conversación equivocada.",
         "en": "Never have I ever sent a message to the wrong chat.",
@@ -190,6 +206,7 @@
     {
       "id": "p017",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he dado un me gusta por accidente a una publicación muy antigua mientras miraba un perfil.",
         "en": "Never have I ever accidentally liked a really old post while looking through someone’s profile.",
@@ -199,6 +216,7 @@
     {
       "id": "p018",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he escrito un mensaje larguísimo y después lo he borrado sin enviarlo.",
         "en": "Never have I ever written a really long message and then deleted it without sending it.",
@@ -208,6 +226,7 @@
     {
       "id": "p019",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he fingido tener mala señal para terminar una llamada.",
         "en": "Never have I ever pretended to have a bad signal to end a phone call.",
@@ -217,6 +236,7 @@
     {
       "id": "p020",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he buscado mi propio nombre en Internet.",
         "en": "Never have I ever searched for my own name online.",
@@ -226,6 +246,7 @@
     {
       "id": "p021",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he olvidado el nombre de alguien justo después de que se presentara.",
         "en": "Never have I ever forgotten someone’s name right after they introduced themselves.",
@@ -235,6 +256,7 @@
     {
       "id": "p022",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he devuelto un saludo que en realidad era para otra persona.",
         "en": "Never have I ever waved back when someone was actually waving at somebody else.",
@@ -244,6 +266,7 @@
     {
       "id": "p023",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he saludado a alguien pensando que lo conocía y luego me he dado cuenta de que no.",
         "en": "Never have I ever greeted someone because I thought I knew them, then realized I didn’t.",
@@ -253,6 +276,7 @@
     {
       "id": "p024",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he inventado una excusa para evitar un plan al que no quería ir.",
         "en": "Never have I ever made up an excuse to avoid plans I didn’t want to attend.",
@@ -262,6 +286,7 @@
     {
       "id": "p025",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he empezado a contar una historia y he olvidado adónde quería llegar.",
         "en": "Never have I ever started telling a story and forgotten where I was going with it.",
@@ -271,6 +296,7 @@
     {
       "id": "p026",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca le he hablado a una mascota como si pudiera contestarme.",
         "en": "Never have I ever talked to a pet as if it could answer me.",
@@ -280,6 +306,7 @@
     {
       "id": "p027",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he comido algo a medianoche de pie frente al refrigerador.",
         "en": "Never have I ever had a midnight snack while standing in front of the fridge.",
@@ -289,6 +316,7 @@
     {
       "id": "p028",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he visto un episodio antes que la persona con quien estaba viendo la serie.",
         "en": "Never have I ever watched an episode ahead of the person I was watching the show with.",
@@ -298,6 +326,7 @@
     {
       "id": "p029",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he comprado algo solo porque estaba en oferta, aunque no lo necesitara.",
         "en": "Never have I ever bought something just because it was on sale, even though I didn’t need it.",
@@ -307,6 +336,7 @@
     {
       "id": "p030",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he fingido no escuchar cuando me pedían que hiciera una tarea de la casa.",
         "en": "Never have I ever pretended not to hear when someone asked me to do a chore.",
@@ -316,6 +346,7 @@
     {
       "id": "p031",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he ensayado mentalmente qué decir antes de una cita.",
         "en": "Never have I ever rehearsed what to say in my head before a date.",
@@ -325,6 +356,7 @@
     {
       "id": "p032",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he enviado un mensaje coqueto y me he arrepentido enseguida.",
         "en": "Never have I ever sent a flirty message and regretted it right away.",
@@ -334,6 +366,7 @@
     {
       "id": "p033",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he releído varias veces un mensaje buscando un significado oculto.",
         "en": "Never have I ever reread a message several times looking for a hidden meaning.",
@@ -343,6 +376,7 @@
     {
       "id": "p034",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca me he sentido atraído por alguien de mi grupo de amistades sin decírselo.",
         "en": "Never have I ever had a crush on someone in my friend group and kept it to myself.",
@@ -352,6 +386,7 @@
     {
       "id": "p035",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he perdido la compostura cuando alguien que me gustaba empezó a hablarme.",
         "en": "Never have I ever lost my cool when someone I liked started talking to me.",
@@ -361,6 +396,7 @@
     {
       "id": "p036",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he bailado como si nadie me mirara y luego he descubierto que alguien me estaba grabando.",
         "en": "Never have I ever danced like nobody was watching, then discovered someone was recording me.",
@@ -370,6 +406,7 @@
     {
       "id": "p037",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he enviado un mensaje con doble sentido que se entendió de una manera totalmente distinta.",
         "en": "Never have I ever sent a suggestive message that was understood in a completely different way.",
@@ -379,6 +416,7 @@
     {
       "id": "p038",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he buscado una excusa para hablar con alguien que me gustaba.",
         "en": "Never have I ever found an excuse to talk to someone I liked.",
@@ -388,6 +426,7 @@
     {
       "id": "p039",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he besado a alguien en una fiesta y después he pensado que debería haberle preguntado su nombre antes.",
         "en": "Never have I ever kissed someone at a party and then wished I’d asked their name first.",
@@ -397,6 +436,7 @@
     {
       "id": "p040",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he enviado un mensaje después de medianoche y a la mañana siguiente me he preguntado por qué lo hice.",
         "en": "Never have I ever sent a message after midnight and wondered the next morning why I did it.",
@@ -406,6 +446,7 @@
     {
       "id": "p041",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he olvidado el paraguas en el peor día posible.",
         "en": "Never have I ever forgotten my umbrella on the worst possible day.",
@@ -415,6 +456,7 @@
     {
       "id": "p042",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he intentado pagar en un lugar donde solo aceptaban efectivo.",
         "en": "Never have I ever tried to pay somewhere that was cash-only.",
@@ -424,6 +466,7 @@
     {
       "id": "p043",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he dejado el agua corriendo más tiempo del debido.",
         "en": "Never have I ever left the water running way longer than I meant to.",
@@ -433,6 +476,7 @@
     {
       "id": "p044",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he perdido un calcetín en la lavadora.",
         "en": "Never have I ever lost a sock in the laundry.",
@@ -442,6 +486,7 @@
     {
       "id": "p045",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he intentado abrir un paquete por el lado equivocado.",
         "en": "Never have I ever tried to open a package from the completely sealed side.",
@@ -451,6 +496,7 @@
     {
       "id": "p046",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he puesto dos alarmas con cinco minutos de diferencia y apagado ambas.",
         "en": "Never have I ever set two alarms five minutes apart and turned both off.",
@@ -460,6 +506,7 @@
     {
       "id": "p047",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he olvidado el nombre de una película justo al recomendarla.",
         "en": "Never have I ever forgotten the title of a movie right while recommending it.",
@@ -469,6 +516,7 @@
     {
       "id": "p048",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he comido palomitas antes de que empezaran los tráileres.",
         "en": "Never have I ever finished my popcorn before the previews even ended.",
@@ -478,6 +526,7 @@
     {
       "id": "p049",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he dicho 'sí' sin haber escuchado la pregunta.",
         "en": "Never have I ever nodded and said yes without hearing the question.",
@@ -487,6 +536,7 @@
     {
       "id": "p050",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he perdido el mando a distancia estando sentado sobre él.",
         "en": "Never have I ever lost the TV remote while sitting right on it.",
@@ -496,6 +546,7 @@
     {
       "id": "p051",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he intentado cortar algo con un cuchillo sin filo.",
         "en": "Never have I ever tried to cut something with a completely dull knife.",
@@ -505,6 +556,7 @@
     {
       "id": "p052",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he calentado la comida dos veces porque seguía fría.",
         "en": "Never have I ever microwaved my food twice because I forgot to press start.",
@@ -514,6 +566,7 @@
     {
       "id": "p053",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he confundido el día de la semana al despertarme.",
         "en": "Never have I ever confused the day of the week right after waking up.",
@@ -523,6 +576,7 @@
     {
       "id": "p054",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he intentado subir por una escalera mecánica que estaba apagada.",
         "en": "Never have I ever walked up an escalator that was turned off.",
@@ -532,6 +586,7 @@
     {
       "id": "p055",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he pedido agua con gas pensando que era normal.",
         "en": "Never have I ever ordered sparkling water thinking it was still.",
@@ -541,6 +596,7 @@
     {
       "id": "p056",
       "spiceLevel": 0,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he intentado tomar una foto con la cámara frontal por error.",
         "en": "Never have I ever accidentally opened the front camera and startled myself.",
@@ -550,6 +606,7 @@
     {
       "id": "p057",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he sido detenido por la policía para una revisión.",
         "en": "Never have I ever been stopped by the police for a routine check.",
@@ -559,6 +616,7 @@
     {
       "id": "p058",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he estrellado un automóvil contra un bolardo o muro bajo.",
         "en": "Never have I ever scraped or bumped a car against a post or low wall.",
@@ -568,6 +626,7 @@
     {
       "id": "p059",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he entrado colado a un evento sin entrada.",
         "en": "Never have I ever snuck into an event without a ticket.",
@@ -577,6 +636,7 @@
     {
       "id": "p060",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he perdido la maleta en un aeropuerto por ir con prisa.",
         "en": "Never have I ever left my bag behind at a station or airport in a rush.",
@@ -586,6 +646,7 @@
     {
       "id": "p061",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he recibido una multa por estacionar mal.",
         "en": "Never have I ever gotten a parking ticket.",
@@ -595,6 +656,7 @@
     {
       "id": "p062",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he hecho una apuesta absurda y perdido.",
         "en": "Never have I ever lost a ridiculous bet.",
@@ -604,6 +666,7 @@
     {
       "id": "p063",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he olvidado dónde dejé el coche aparcado.",
         "en": "Never have I ever forgotten where I parked my car.",
@@ -613,6 +676,7 @@
     {
       "id": "p065",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he mentido sobre mi currículum o experiencia.",
         "en": "Never have I ever exaggerated a skill on my resume.",
@@ -622,6 +686,7 @@
     {
       "id": "p066",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he dormido en un transporte público y pasado mi parada.",
         "en": "Never have I ever slept past my stop on a train or bus.",
@@ -631,6 +696,7 @@
     {
       "id": "p067",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he roto algo en una tienda y disimulado.",
         "en": "Never have I ever broken something in a store and pretended I didn’t notice.",
@@ -640,6 +706,7 @@
     {
       "id": "p069",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he participado en una broma telefónica.",
         "en": "Never have I ever made a prank call.",
@@ -649,6 +716,7 @@
     {
       "id": "p070",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he gastado más dinero del previsto en una sola noche.",
         "en": "Never have I ever blown way more money than planned on a single night.",
@@ -658,6 +726,7 @@
     {
       "id": "p071",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he dejado propina gigantesca por error al calcular.",
         "en": "Never have I ever accidentally left a huge tip because of bad math.",
@@ -667,6 +736,7 @@
     {
       "id": "p072",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he perdido el pasaporte o DNI antes de salir.",
         "en": "Never have I ever panicked thinking I lost my ID right before leaving.",
@@ -676,6 +746,7 @@
     {
       "id": "p073",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he mentido sobre haber leído un libro o visto una película.",
         "en": "Never have I ever pretended I’d read a book or watched a classic movie.",
@@ -685,6 +756,7 @@
     {
       "id": "p074",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he acabado en una ciudad equivocada por leer mal el billete.",
         "en": "Never have I ever almost boarded a train to the wrong city.",
@@ -694,6 +766,7 @@
     {
       "id": "p075",
       "spiceLevel": 1,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he intentado reparar algo y empeorarlo por completo.",
         "en": "Never have I ever tried to fix something and made it ten times worse.",
@@ -703,6 +776,7 @@
     {
       "id": "p076",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he enviado una foto subida de tono a la persona equivocada.",
         "en": "Never have I ever sent a spicy photo to the wrong chat.",
@@ -712,6 +786,7 @@
     {
       "id": "p077",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he comprado un juguete sexual y puesto nombre.",
         "en": "Never have I ever bought a sex toy and given it a name.",
@@ -721,6 +796,7 @@
     {
       "id": "p078",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he tenido sexo en un lugar poco convencional.",
         "en": "Never have I ever hooked up somewhere way too risky.",
@@ -730,6 +806,7 @@
     {
       "id": "p079",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he fingido un orgasmo para terminar rápido.",
         "en": "Never have I ever faked an orgasm.",
@@ -739,6 +816,7 @@
     {
       "id": "p080",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he usado comida durante un momento íntimo.",
         "en": "Never have I ever used food during intimacy.",
@@ -748,6 +826,7 @@
     {
       "id": "p081",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he sido interrumpido en el peor momento.",
         "en": "Never have I ever been interrupted at the worst possible moment.",
@@ -757,6 +836,7 @@
     {
       "id": "p082",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he tenido un sueño erótico con alguien de este grupo.",
         "en": "Never have I ever had a steamy dream about someone in this room.",
@@ -766,6 +846,7 @@
     {
       "id": "p083",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he confundido el nombre de mi pareja en la cama.",
         "en": "Never have I ever said the wrong name in bed.",
@@ -775,6 +856,7 @@
     {
       "id": "p084",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he hecho un striptease desastroso.",
         "en": "Never have I ever attempted a striptease that turned into a comedy.",
@@ -784,6 +866,7 @@
     {
       "id": "p085",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he visto contenido para adultos con una pareja.",
         "en": "Never have I ever watched adult content together with a partner.",
@@ -793,6 +876,7 @@
     {
       "id": "p086",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he tenido sexo en el agua y descubierto que no era práctico.",
         "en": "Never have I ever tried hooking up in a pool or ocean and regretted it.",
@@ -802,6 +886,7 @@
     {
       "id": "p087",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he recibido un mensaje hot en medio de una comida familiar.",
         "en": "Never have I ever gotten a spicy text during a family dinner.",
@@ -811,6 +896,7 @@
     {
       "id": "p088",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he dejado marcas evidentes antes de un evento formal.",
         "en": "Never have I ever shown up to a formal event with obvious hickeys.",
@@ -820,6 +906,7 @@
     {
       "id": "p089",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he tenido una cita solo por la tensión sexual.",
         "en": "Never have I ever gone on a date purely for sexual tension.",
@@ -829,6 +916,7 @@
     {
       "id": "p090",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he tenido una aventura de una noche.",
         "en": "Never have I ever had a one-night stand.",
@@ -838,6 +926,7 @@
     {
       "id": "p091",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he usado esposas o pañuelos de broma.",
         "en": "Never have I ever tried handcuffs or blindfolds.",
@@ -847,6 +936,7 @@
     {
       "id": "p092",
       "spiceLevel": 2,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he reído a carcajadas en medio de un momento íntimo.",
         "en": "Never have I ever burst out laughing during an intimate moment.",
@@ -856,6 +946,7 @@
     {
       "id": "p093",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he sido la tercera persona en una infidelidad.",
         "en": "Never have I ever been the other person in an affair.",
@@ -865,6 +956,7 @@
     {
       "id": "p094",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he mentido sobre mi estado civil para acostarme con alguien.",
         "en": "Never have I ever lied about being single to hook up.",
@@ -874,6 +966,7 @@
     {
       "id": "p095",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he tenido un lío con la expareja de un amigo cercano.",
         "en": "Never have I ever hooked up with a close friend’s ex.",
@@ -883,6 +976,7 @@
     {
       "id": "p096",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he guardado un secreto que habría arruinado una relación.",
         "en": "Never have I ever kept a secret that would have ended a marriage.",
@@ -892,6 +986,7 @@
     {
       "id": "p097",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he sido pillado en pleno acto por los suegros o familia.",
         "en": "Never have I ever been walked in on by in-laws or family.",
@@ -901,6 +996,7 @@
     {
       "id": "p098",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he inventado una emergencia familiar para cubrir una infidelidad.",
         "en": "Never have I ever faked a family emergency to cover up a hookup.",
@@ -910,6 +1006,7 @@
     {
       "id": "p099",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he tenido un encuentro íntimo en el lugar de trabajo.",
         "en": "Never have I ever hooked up at the workplace.",
@@ -919,6 +1016,7 @@
     {
       "id": "p100",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he tenido un trío con personas que se odiaban.",
         "en": "Never have I ever had a threesome with people who couldn’t stand each other.",
@@ -928,6 +1026,7 @@
     {
       "id": "p101",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he cobrado o pagado por compañía íntima.",
         "en": "Never have I ever paid for or been paid for intimate company.",
@@ -937,6 +1036,7 @@
     {
       "id": "p102",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he tenido una cita a ciegas que terminó en escándalo.",
         "en": "Never have I ever had a blind date that turned into a public scene.",
@@ -946,6 +1046,7 @@
     {
       "id": "p103",
       "spiceLevel": 3,
+      "banned": false,
       "text": {
         "es": "Yo nunca nunca he coqueteado con la pareja de mi jefe.",
         "en": "Never have I ever flirted heavily with my boss’s partner.",

@@ -245,17 +245,22 @@ func TestConcurrentBanPersistsOnceAndSurvivesRestart(t *testing.T) {
 		t.Fatalf("concurrent ban results = %d accepted, %d stale; want one of each", accepted, stale)
 	}
 
-	banPath := filepath.Join(filepath.Dir(pendingPath), "frases-baneadas.json")
-	data, err := os.ReadFile(banPath)
+	catalogPath := filepath.Join(filepath.Dir(pendingPath), "frases.json")
+	persisted, err := loadCatalog(catalogPath)
 	if err != nil {
 		t.Fatal(err)
 	}
-	var bans bannedDocument
-	if err := json.Unmarshal(data, &bans); err != nil {
-		t.Fatal(err)
+	bannedCount := 0
+	for _, item := range persisted.Phrases {
+		if item.Banned {
+			bannedCount++
+			if item.ID != initial.CurrentPhrase.ID {
+				t.Errorf("unexpected phrase %s marked banned", item.ID)
+			}
+		}
 	}
-	if len(bans.Phrases) != 1 || bans.Phrases[0].ID != initial.CurrentPhrase.ID {
-		t.Fatalf("persisted bans = %#v, want only %s", bans.Phrases, initial.CurrentPhrase.ID)
+	if bannedCount != 1 {
+		t.Fatalf("catalog has %d banned tags, want 1", bannedCount)
 	}
 	current := gameStateForTest(t, handler)
 	if current.CurrentPhrase == nil || current.CurrentPhrase.ID == initial.CurrentPhrase.ID {
@@ -296,16 +301,14 @@ func TestBanRejectsStalePhoneState(t *testing.T) {
 	if response.Code != http.StatusConflict {
 		t.Fatalf("stale ban status = %d, want 409", response.Code)
 	}
-	data, err := os.ReadFile(filepath.Join(filepath.Dir(pendingPath), "frases-baneadas.json"))
+	persisted, err := loadCatalog(filepath.Join(filepath.Dir(pendingPath), "frases.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	var bans bannedDocument
-	if err := json.Unmarshal(data, &bans); err != nil {
-		t.Fatal(err)
-	}
-	if len(bans.Phrases) != 0 {
-		t.Fatalf("stale ban was persisted: %#v", bans.Phrases)
+	for _, item := range persisted.Phrases {
+		if item.Banned {
+			t.Fatalf("stale report marked phrase %s as banned", item.ID)
+		}
 	}
 }
 

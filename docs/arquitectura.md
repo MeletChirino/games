@@ -8,13 +8,19 @@ La aplicación sustituye cartas o formularios de una actividad de fiesta: las pe
 
 El diseño prioriza una instalación pequeña y portable en un homelab doméstico: un único servicio Go, una interfaz web en JavaScript y almacenamiento local. Cada juego será un módulo independiente que usa contratos compartidos del núcleo; los módulos no serán servicios desplegados por separado. No requiere cuentas, servicios externos ni un proceso Node.js en producción.
 
-## Suposiciones del MVP
+## Alcance de la prueba actual
+
+El prototipo ejecutable de **Yo nunca nunca** es deliberadamente más acotado que esta arquitectura objetivo: un teléfono muestra y avanza un mazo compartido; el grupo responde y conversa en persona. No hay sesiones/salas digitales, registro de participantes, puntos ni rondas estructuradas. Las frases aprobadas y sus etiquetas `banned` viven en `games/yo-nunca-nunca/frases.json`; los envíos sin aprobar van a `frases-pendientes.json`; el prompt actual solo vive en memoria y vuelve a sortearse al reiniciar. El uso inmediato previsto es una prueba privada desde el homelab por Tailscale, para recoger feedback; no es una aprobación de producción ni un encargo para implementar las funciones diferidas.
+
+## Suposiciones para una evolución posterior
+
+Los flujos de fiesta y ronda siguientes describen una posible evolución; no son requisitos del prototipo actual de un solo teléfono.
 
 - Una **fiesta** agrupa una o más **rondas**. El anfitrión crea la fiesta y comparte un código o enlace de acceso.
 - Cada ronda tiene título, instrucciones y un formulario. Las personas envían sus respuestas desde el navegador; la aplicación no las muestra públicamente mientras se reciben.
 - La información del juego se actualiza dinámicamente en los teléfonos de los participantes. Las respuestas se presentan como texto, nunca como HTML ejecutable. El rol de control/moderación depende de cada juego; cuando hace falta, se ejerce desde un teléfono, nunca desde una pantalla dedicada.
 - Los participantes no necesitan cuentas. Puede usarse un alias visible; no se solicitan correo ni otros datos personales en el MVP.
-- El servicio sirve la interfaz y la API desde el mismo origen. En la primera etapa se accede desde la red local; la publicación segura por Internet queda pendiente.
+- El servicio sirve la interfaz y la API desde el mismo origen. En la primera etapa se accede desde la red local o por la tailnet privada de Tailscale; la publicación por Internet pública queda pendiente.
 - Cada juego es un módulo separado del resto: comparte solo las interfaces del núcleo para registro, estado, validación y persistencia; no importa ni modifica directamente otro juego.
 - La aplicación solo coordina la recepción y presentación. No gestiona chat, voz, emparejamiento ni las acciones presenciales.
 
@@ -27,12 +33,14 @@ El diseño prioriza una instalación pequeña y portable en un homelab doméstic
 | Núcleo Go | Servir archivos estáticos y API HTTP/JSON; administrar fiestas y contratos comunes; validar solicitudes y permisos. |
 | Módulos de juego | Implementar de forma independiente las reglas, el estado, la validación y la interfaz específica de cada juego, mediante interfaces compartidas del núcleo. |
 | SQLite local | Persistir estado común y datos de juegos en un archivo local, con transacciones y configuración para concurrencia de lecturas. |
+
+En el prototipo actual todavía no hay SQLite: las frases publicadas y los reportes `banned` se guardan en `frases.json`, las propuestas en `frases-pendientes.json` y el sorteo actual es estado en memoria. La tabla describe el diseño futuro.
 | Proxy inverso (futuro) | Terminar HTTPS y encaminar el tráfico externo al servicio. No forma parte de la primera etapa; ver la tarea en el README. |
 
 ```mermaid
 flowchart LR
-    P[Teléfonos de participantes] -->|HTTP en red local| G[Servicio Go con módulos de juego]
-    C[Teléfono de control, si hace falta] -.->|HTTP en red local| G
+    P[Teléfonos de participantes] -->|LAN o Tailscale privado| G[Servicio Go con módulos de juego]
+    C[Teléfono de control, si hace falta] -.->|LAN o Tailscale privado| G
     G <--> D[(SQLite local)]
     I[Clientes por Internet] -. etapa futura .-> R[Proxy inverso HTTPS]
     R -.-> G
@@ -40,7 +48,7 @@ flowchart LR
 
 El proceso Go sirve tanto la interfaz como los endpoints, evitando CORS y reduciendo piezas de despliegue. Se elige un **monolito modular**: cada juego es un paquete/módulo Go independiente registrado en el núcleo, con sus recursos JavaScript y su lógica separados; todos se compilan juntos en un único ejecutable. No se usarán plugins dinámicos ni microservicios para el MVP. La meta es distribuir un solo ejecutable con los recursos web incluidos; se preferirá un controlador SQLite que no requiera CGO para mantener builds sencillos entre plataformas.
 
-## Flujos principales
+## Flujos principales de una evolución posterior
 
 1. Una persona organizadora crea una fiesta y recibe un código de acceso. Si ese juego tiene un rol de control, recibe también una credencial separada del código compartible.
 2. La ronda se inicia con instrucciones y un formulario definidos por el juego. La persona organizadora comparte el enlace/código en persona (por ejemplo, mediante QR).
@@ -81,7 +89,7 @@ El servidor es autoritativo: no confía en que el navegador oculte datos o valid
 - Un único proceso Go escucha en una dirección/puerto configurables y sirve API y recursos estáticos.
 - El directorio de datos y la ruta del archivo SQLite son configurables y deben residir en almacenamiento persistente del homelab.
 - No se necesita Node.js en tiempo de ejecución. Las herramientas de desarrollo o empaquetado de JavaScript, si se agregan, no deben convertirse en dependencias del servicio en producción.
-- En la primera etapa, limitar el acceso a la red local y no publicar directamente el puerto del servicio en Internet.
+- En la primera etapa, limitar el acceso a la red local o a Tailscale privada y no publicar directamente el puerto del servicio en Internet.
 - Mantener el archivo de base de datos en disco local del homelab, no en un sistema de archivos de red. El respaldo y la restauración, las migraciones por módulo y el mecanismo de arranque como servicio se concretarán con la implementación.
 
 ## Seguridad y privacidad
@@ -98,4 +106,7 @@ No se recopilarán datos personales innecesarios. El usuario con permisos de con
 - Cuánto tiempo se conservan las fiestas y si se añade expiración automática.
 - El máximo de participantes y el patrón de carga simultánea; el objetivo inicial son reuniones domésticas y habrá que medirlo con una prueba representativa.
 - El contrato mínimo de módulos (registro, ciclo de vida, API, vista web y persistencia) y el procedimiento de migraciones de cada juego.
+- Ritmo de **Yo nunca nunca**: rondas opcionales, calentamiento, subida gradual de picante, frases ligeras de recuperación y un final atrevido solo con consentimiento del grupo. Es una mejora futura; el prototipo actual no cuenta rondas ni ordena frases.
+- Estructura de partidas, participantes digitales y puntos: considerar solo después del feedback de la prueba en Tailscale y de acordar criterios de calidad; no asumir que son necesarios.
+- Estándar de calidad visual y de contenido requerido antes de promover el prototipo a un producto de producción.
 - El proxy, dominio, TLS y reglas de red disponibles en el homelab; se investigarán en la sesión futura indicada en el README.

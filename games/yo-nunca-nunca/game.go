@@ -4,11 +4,13 @@ import (
 	"embed"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
 	"log"
 	"math/rand/v2"
 	"net/http"
+	"os"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -41,6 +43,7 @@ type spiceLevel struct {
 type phrase struct {
 	ID         string       `json:"id"`
 	SpiceLevel int          `json:"spiceLevel"`
+	Banned     bool         `json:"banned"`
 	Text       translations `json:"text"`
 }
 
@@ -59,40 +62,34 @@ type banRequest struct {
 }
 
 type gameServer struct {
-	catalog catalog
-	mu      sync.RWMutex
-	state   state
-	used    map[string]struct{}
-	pending *pendingStore
-	bans    *banStore
-	banned  map[string]struct{}
+	catalog     catalog
+	mu          sync.RWMutex
+	state       state
+	used        map[string]struct{}
+	pending     *pendingStore
+	catalogPath string
 }
 
 // NewHandler loads the game and pending phrase store, then serves its mobile UI and API.
 func NewHandler(pendingPath string) (http.Handler, error) {
-	var data catalog
-	if err := json.Unmarshal(catalogJSON, &data); err != nil {
+	pending, err := newPendingStore(pendingPath)
+	if err != nil {
+		return nil, err
+	}
+	catalogPath := filepath.Join(filepath.Dir(pendingPath), "frases.json")
+	data, err := loadCatalog(catalogPath)
+	if err != nil {
 		return nil, err
 	}
 	if err := validateCatalog(data); err != nil {
 		return nil, err
 	}
-	pending, err := newPendingStore(pendingPath)
-	if err != nil {
-		return nil, err
-	}
-	banPath := filepath.Join(filepath.Dir(pendingPath), "frases-baneadas.json")
-	bans, bannedIDs, err := newBanStore(banPath)
-	if err != nil {
-		return nil, err
-	}
 
 	game := &gameServer{
-		catalog: data,
-		pending: pending,
-		bans:    bans,
-		banned:  bannedIDs,
-		used:    make(map[string]struct{}),
+		catalog:     data,
+		catalogPath: catalogPath,
+		pending:     pending,
+		used:        make(map[string]struct{}),
 		state: state{
 			Revision: 1,
 			MaxSpice: data.DefaultMaxSpice,
@@ -112,6 +109,23 @@ func NewHandler(pendingPath string) (http.Handler, error) {
 	}
 	mux.Handle("/", http.FileServer(http.FS(web)))
 	return securityHeaders(mux), nil
+}
+
+func loadCatalog(path string) (catalog, error) {
+	data, err := os.ReadFile(path)
+	if errors.Is(err, os.ErrNotExist) {
+		if err := writeAtomicJSON(path, json.RawMessage(catalogJSON)); err != nil {
+			return catalog{}, fmt.Errorf("initialize phrase catalog: %w", err)
+		}
+		data = catalogJSON
+	} else if err != nil {
+		return catalog{}, fmt.Errorf("read phrase catalog: %w", err)
+	}
+	var result catalog
+	if err := json.Unmarshal(data, &result); err != nil {
+		return catalog{}, fmt.Errorf("decode phrase catalog: %w", err)
+	}
+	return result, nil
 }
 
 func validateCatalog(data catalog) error {
@@ -164,10 +178,8 @@ func hasTranslations(values translations, languages []string) bool {
 func (g *gameServer) eligible(maxSpice int) []phrase {
 	items := make([]phrase, 0, len(g.catalog.Phrases))
 	for _, item := range g.catalog.Phrases {
-		if item.SpiceLevel <= maxSpice {
-			if _, banned := g.banned[item.ID]; !banned {
-				items = append(items, item)
-			}
+		if item.SpiceLevel <= maxSpice && !item.Banned {
+			items = append(items, item)
 		}
 	}
 	return items
@@ -299,14 +311,22 @@ func (g *gameServer) handleBan(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "phrase-not-current")
 		return
 	}
-	banned := *g.state.CurrentPhrase
-	if err := g.bans.add(banned); err != nil {
+	reported := *g.state.CurrentPhrase
+	updated := g.catalog
+	updated.Phrases = append([]phrase(nil), g.catalog.Phrases...)
+	for index := range updated.Phrases {
+		if updated.Phrases[index].ID == reported.ID {
+			updated.Phrases[index].Banned = true
+			break
+		}
+	}
+	if err := writeAtomicJSON(g.catalogPath, updated); err != nil {
 		g.mu.Unlock()
-		log.Printf("guardar baneo de frase: %v", err)
+		log.Printf("marcar frase como baneada: %v", err)
 		writeError(w, http.StatusInternalServerError, "ban-failed")
 		return
 	}
-	g.banned[banned.ID] = struct{}{}
+	g.catalog = updated
 	g.state.CurrentPhrase = g.nextPhraseLocked(g.state.MaxSpice)
 	g.state.Revision++
 	current := g.state
