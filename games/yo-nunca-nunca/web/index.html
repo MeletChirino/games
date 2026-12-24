@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f0e6">
+    <meta name="description" content="Yo nunca nunca: frases para jugar en grupo desde el teléfono.">
+    <title>Yo nunca nunca</title>
+    <link rel="stylesheet" href="/app.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Yo nunca nunca">
+          <span class="brand-mark" aria-hidden="true">YN</span>
+          <span>Juegos de sobremesa</span>
+        </a>
+        <span class="connection" id="connection" role="status" aria-live="polite">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connection-text">Conectando…</span>
+        </span>
+      </header>
+
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow" data-i18n="eyebrow">UN JUEGO PARA COMPARTIR</p>
+        <h1 id="title">Yo nunca nunca</h1>
+        <p class="subtitle" data-i18n="subtitle">Una frase nueva para todo el grupo.</p>
+      </section>
+
+      <section class="settings" aria-label="Ajustes del juego">
+        <label class="field">
+          <span data-i18n="languageLabel">Idioma de este teléfono</span>
+          <select id="language">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="categoryLabel">Situación</span>
+          <select id="category"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="spiceLabel">Picante máximo del grupo</span>
+          <select id="max-spice"></select>
+        </label>
+      </section>
+
+      <p class="group-note" data-i18n="groupNote">
+        La frase y el picante máximo se comparten entre teléfonos. El idioma se elige en cada teléfono. Acuerden el nivel antes de subirlo.
+      </p>
+
+      <section class="prompt-card" aria-labelledby="phrase" aria-live="polite" aria-atomic="true">
+        <div class="prompt-meta">
+          <span class="category-badge" id="phrase-category">—</span>
+          <span class="spice-badge" id="phrase-spice">—</span>
+        </div>
+        <p class="phrase" id="phrase">Cargando una frase…</p>
+        <p class="phrase-id" id="phrase-count"></p>
+      </section>
+
+      <button class="draw-button" id="draw" type="button" disabled>
+        <span data-i18n="drawButton">Sacar otra frase</span>
+        <span class="button-arrow" aria-hidden="true">↗</span>
+      </button>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+      <footer class="footer">
+        <span data-i18n="footer">Hecho para jugar en persona.</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span data-i18n="noRepeat">Sin repetir hasta agotar el filtro.</span>
+      </footer>
+    </main>
+  </body>
+</html>
