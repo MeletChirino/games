@@ -1,0 +1,82 @@
+.back-link {
+  color: var(--green-dark);
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #c0c8bc;
+  text-underline-offset: 3px;
+}
+
+.proposal-shell { max-width: 620px; }
+.proposal-shell .intro { padding-bottom: 22px; }
+.proposal-shell h1 { max-width: 13ch; font-size: clamp(2.3rem, 10vw, 3.8rem); }
+
+.proposal-panel {
+  padding: 20px;
+  border: 1px solid rgba(24, 36, 29, .09);
+  border-radius: 20px;
+  background: rgba(255, 253, 246, .82);
+  box-shadow: 0 12px 36px rgba(44, 55, 44, .06);
+}
+
+.proposal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.proposal-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 138px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: rgba(255, 253, 246, .95);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.proposal-form textarea:focus-visible {
+  outline: 3px solid #b6d0a9;
+  outline-offset: 2px;
+}
+
+.proposal-hint {
+  margin: -2px 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.proposal-button {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  color: #fffdf6;
+  background: var(--green);
+  font-size: .96rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.proposal-button:hover:not(:disabled) { background: var(--green-dark); }
+.proposal-button:disabled { opacity: .6; cursor: wait; }
+
+.proposal-feedback {
+  min-height: 1.4em;
+  margin: -3px 0 0;
+  color: var(--green-dark);
+  font-size: .86rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 600px) {
+  .proposal-panel { padding: 26px; }
+}

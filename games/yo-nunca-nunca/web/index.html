@@ -38,10 +38,6 @@
           </select>
         </label>
         <label class="field">
-          <span data-i18n="categoryLabel">Situación</span>
-          <select id="category"></select>
-        </label>
-        <label class="field">
           <span data-i18n="spiceLabel">Picante máximo del grupo</span>
           <select id="max-spice"></select>
         </label>
@@ -53,23 +49,24 @@
 
       <section class="prompt-card" aria-labelledby="phrase" aria-live="polite" aria-atomic="true">
         <div class="prompt-meta">
-          <span class="category-badge" id="phrase-category">—</span>
           <span class="spice-badge" id="phrase-spice">—</span>
         </div>
         <p class="phrase" id="phrase">Cargando una frase…</p>
-        <p class="phrase-id" id="phrase-count"></p>
       </section>
 
       <button class="draw-button" id="draw" type="button" disabled>
         <span data-i18n="drawButton">Sacar otra frase</span>
         <span class="button-arrow" aria-hidden="true">↗</span>
       </button>
+      <button class="ban-button" id="ban" type="button" disabled data-i18n="banButton">Banear frase actual</button>
       <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
 
       <footer class="footer">
         <span data-i18n="footer">Hecho para jugar en persona.</span>
         <span class="footer-dot" aria-hidden="true">·</span>
-        <span data-i18n="noRepeat">Sin repetir hasta agotar el filtro.</span>
+        <span data-i18n="noRepeat">Sin repetir hasta agotar el nivel elegido.</span>
+        <a class="footer-action" href="/proponer.html" data-i18n="proposeLink">Proponer una frase</a>
       </footer>
     </main>
   </body>

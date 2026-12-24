@@ -7,64 +7,950 @@
     "fr": "Je n’ai jamais"
   },
   "defaultLanguage": "es",
-  "defaultCategory": "all",
   "defaultMaxSpice": 1,
   "spiceLevels": [
-    { "value": 0, "labels": { "es": "Suave", "en": "Mild", "fr": "Doux" } },
-    { "value": 1, "labels": { "es": "Con chispa", "en": "Playful", "fr": "Léger" } },
-    { "value": 2, "labels": { "es": "Picante", "en": "Bold", "fr": "Osé" } },
-    { "value": 3, "labels": { "es": "Muy picante", "en": "Very spicy", "fr": "Très osé" } }
-  ],
-  "categories": [
-    { "id": "daily-life", "labels": { "es": "Vida cotidiana", "en": "Everyday life", "fr": "Vie quotidienne" } },
-    { "id": "food", "labels": { "es": "Comida", "en": "Food", "fr": "Cuisine" } },
-    { "id": "travel", "labels": { "es": "Viajes", "en": "Travel", "fr": "Voyages" } },
-    { "id": "digital", "labels": { "es": "Vida digital", "en": "Digital life", "fr": "Vie numérique" } },
-    { "id": "social", "labels": { "es": "Vida social", "en": "Social life", "fr": "Vie sociale" } },
-    { "id": "home", "labels": { "es": "En casa", "en": "At home", "fr": "À la maison" } },
-    { "id": "romance", "labels": { "es": "Romance", "en": "Romance", "fr": "Romance" } },
-    { "id": "bold", "labels": { "es": "Momentos atrevidos", "en": "Daring moments", "fr": "Moments audacieux" } }
+    {
+      "value": 0,
+      "labels": {
+        "es": "Suave",
+        "en": "Mild",
+        "fr": "Doux"
+      }
+    },
+    {
+      "value": 1,
+      "labels": {
+        "es": "Con chispa",
+        "en": "Playful",
+        "fr": "Léger"
+      }
+    },
+    {
+      "value": 2,
+      "labels": {
+        "es": "Picante",
+        "en": "Bold",
+        "fr": "Osé"
+      }
+    },
+    {
+      "value": 3,
+      "labels": {
+        "es": "Muy picante",
+        "en": "Very spicy",
+        "fr": "Très osé"
+      }
+    }
   ],
   "phrases": [
-    { "id": "p001", "category": "daily-life", "spiceLevel": 0, "text": { "es": "Yo nunca nunca me he quedado dormido viendo una película.", "en": "Never have I ever fallen asleep while watching a movie.", "fr": "Je n’ai jamais piqué du nez devant un film." } },
-    { "id": "p002", "category": "daily-life", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he fingido entender una instrucción y luego he pedido que me la expliquen otra vez.", "en": "Never have I ever pretended to understand instructions and then asked someone to explain them again.", "fr": "Je n’ai jamais fait semblant de comprendre une consigne avant de demander à quelqu’un de me l’expliquer à nouveau." } },
-    { "id": "p003", "category": "daily-life", "spiceLevel": 0, "text": { "es": "Yo nunca nunca me he reído en el momento menos oportuno.", "en": "Never have I ever laughed at the worst possible moment.", "fr": "Je n’ai jamais éclaté de rire au pire moment possible." } },
-    { "id": "p004", "category": "daily-life", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he puesto una alarma para una siesta y me he quedado dormido después de que sonara.", "en": "Never have I ever set an alarm for a nap and slept right through it.", "fr": "Je n’ai jamais programmé un réveil pour une sieste avant de dormir au-delà de l’alarme." } },
-    { "id": "p005", "category": "daily-life", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he buscado mi teléfono mientras lo tenía en la mano.", "en": "Never have I ever looked for my phone while it was in my hand.", "fr": "Je n’ai jamais cherché mon téléphone alors qu’il était dans ma main." } },
-    { "id": "p006", "category": "food", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he comido directamente del envase en vez de servirme una porción.", "en": "Never have I ever eaten straight from the container instead of serving myself a portion.", "fr": "Je n’ai jamais mangé directement dans l’emballage au lieu de me servir une portion." } },
-    { "id": "p007", "category": "food", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he dicho que no tenía hambre y después he picado algo de todos modos.", "en": "Never have I ever said I wasn’t hungry and then snacked anyway.", "fr": "Je n’ai jamais dit que je n’avais pas faim avant de grignoter quand même." } },
-    { "id": "p008", "category": "food", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he quemado una tostada mientras intentaba prepararla.", "en": "Never have I ever burned toast while trying to make it.", "fr": "Je n’ai jamais brûlé du pain en essayant de le faire griller." } },
-    { "id": "p009", "category": "food", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he probado comida del plato de otra persona sin preguntarle.", "en": "Never have I ever tried food from someone else’s plate without asking.", "fr": "Je n’ai jamais goûté dans l’assiette de quelqu’un sans demander." } },
-    { "id": "p010", "category": "food", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he pedido lo mismo de siempre en un restaurante porque no lograba decidirme.", "en": "Never have I ever ordered my usual dish because I couldn’t make up my mind.", "fr": "Je n’ai jamais commandé mon plat habituel au restaurant parce que je n’arrivais pas à choisir." } },
-    { "id": "p011", "category": "travel", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he llegado tarde por confundirme con la hora de una cita.", "en": "Never have I ever been late because I mixed up the time of an appointment.", "fr": "Je n’ai jamais confondu l’heure d’un rendez-vous, ce qui m’a fait arriver en retard." } },
-    { "id": "p012", "category": "travel", "spiceLevel": 0, "text": { "es": "Yo nunca nunca me he perdido en un lugar que ya conocía.", "en": "Never have I ever gotten lost somewhere I already knew.", "fr": "Je n’ai jamais pris le mauvais chemin dans un endroit que je connaissais déjà." } },
-    { "id": "p013", "category": "travel", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he llevado de viaje cosas que al final no he usado.", "en": "Never have I ever packed things for a trip that I never ended up using.", "fr": "Je n’ai jamais emporté en voyage des affaires dont je n’ai finalement pas eu besoin." } },
-    { "id": "p014", "category": "travel", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he usado un mapa para llegar a un lugar que estaba muy cerca.", "en": "Never have I ever used a map to get somewhere that was really close by.", "fr": "Je n’ai jamais utilisé une carte pour aller à un endroit tout proche." } },
-    { "id": "p015", "category": "travel", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he sacado más fotos de la comida que del paisaje durante un viaje.", "en": "Never have I ever taken more photos of the food than the scenery on a trip.", "fr": "Je n’ai jamais pris plus de photos de mon repas que du paysage pendant un voyage." } },
-    { "id": "p016", "category": "digital", "spiceLevel": 1, "text": { "es": "Yo nunca nunca he enviado un mensaje en la conversación equivocada.", "en": "Never have I ever sent a message to the wrong chat.", "fr": "Je n’ai jamais envoyé un message dans la mauvaise conversation." } },
-    { "id": "p017", "category": "digital", "spiceLevel": 1, "text": { "es": "Yo nunca nunca he dado un me gusta por accidente a una publicación muy antigua mientras miraba un perfil.", "en": "Never have I ever accidentally liked a really old post while looking through someone’s profile.", "fr": "Je n’ai jamais mis un « j’aime » par accident sur une très vieille publication en parcourant le profil de quelqu’un." } },
-    { "id": "p018", "category": "digital", "spiceLevel": 1, "text": { "es": "Yo nunca nunca he escrito un mensaje larguísimo y después lo he borrado sin enviarlo.", "en": "Never have I ever written a really long message and then deleted it without sending it.", "fr": "Je n’ai jamais écrit un très long message avant de tout effacer sans l’envoyer." } },
-    { "id": "p019", "category": "digital", "spiceLevel": 1, "text": { "es": "Yo nunca nunca he fingido tener mala señal para terminar una llamada.", "en": "Never have I ever pretended to have a bad signal to end a phone call.", "fr": "Je n’ai jamais prétendu avoir une mauvaise connexion pour terminer un appel." } },
-    { "id": "p020", "category": "digital", "spiceLevel": 1, "text": { "es": "Yo nunca nunca he buscado mi propio nombre en Internet.", "en": "Never have I ever searched for my own name online.", "fr": "Je n’ai jamais cherché mon propre nom sur Internet." } },
-    { "id": "p021", "category": "social", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he olvidado el nombre de alguien justo después de que se presentara.", "en": "Never have I ever forgotten someone’s name right after they introduced themselves.", "fr": "Je n’ai jamais oublié le prénom de quelqu’un juste après sa présentation." } },
-    { "id": "p022", "category": "social", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he devuelto un saludo que en realidad era para otra persona.", "en": "Never have I ever waved back when someone was actually waving at somebody else.", "fr": "Je n’ai jamais répondu à un salut alors qu’il ne m’était pas destiné." } },
-    { "id": "p023", "category": "social", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he saludado a alguien pensando que lo conocía y luego me he dado cuenta de que no.", "en": "Never have I ever greeted someone because I thought I knew them, then realized I didn’t.", "fr": "Je n’ai jamais salué quelqu’un en pensant le connaître avant de me rendre compte que non." } },
-    { "id": "p024", "category": "social", "spiceLevel": 1, "text": { "es": "Yo nunca nunca he inventado una excusa para evitar un plan al que no quería ir.", "en": "Never have I ever made up an excuse to avoid plans I didn’t want to attend.", "fr": "Je n’ai jamais inventé une excuse pour éviter une sortie à laquelle je n’avais pas envie d’aller." } },
-    { "id": "p025", "category": "social", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he empezado a contar una historia y he olvidado adónde quería llegar.", "en": "Never have I ever started telling a story and forgotten where I was going with it.", "fr": "Je n’ai jamais commencé à raconter une histoire avant d’en oublier le fil." } },
-    { "id": "p026", "category": "home", "spiceLevel": 0, "text": { "es": "Yo nunca nunca le he hablado a una mascota como si pudiera contestarme.", "en": "Never have I ever talked to a pet as if it could answer me.", "fr": "Je n’ai jamais parlé à un animal comme s’il pouvait me répondre." } },
-    { "id": "p027", "category": "home", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he comido algo a medianoche de pie frente al refrigerador.", "en": "Never have I ever had a midnight snack while standing in front of the fridge.", "fr": "Je n’ai jamais pris un encas à minuit, debout devant le réfrigérateur." } },
-    { "id": "p028", "category": "home", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he visto un episodio antes que la persona con quien estaba viendo la serie.", "en": "Never have I ever watched an episode ahead of the person I was watching the show with.", "fr": "Je n’ai jamais regardé un épisode en avance sans attendre la personne qui regardait la série avec moi." } },
-    { "id": "p029", "category": "home", "spiceLevel": 0, "text": { "es": "Yo nunca nunca he comprado algo solo porque estaba en oferta, aunque no lo necesitara.", "en": "Never have I ever bought something just because it was on sale, even though I didn’t need it.", "fr": "Je n’ai jamais acheté quelque chose simplement parce que c’était en promotion, sans en avoir besoin." } },
-    { "id": "p030", "category": "home", "spiceLevel": 1, "text": { "es": "Yo nunca nunca he fingido no escuchar cuando me pedían que hiciera una tarea de la casa.", "en": "Never have I ever pretended not to hear when someone asked me to do a chore.", "fr": "Je n’ai jamais fait semblant de ne pas entendre quand on me demandait de faire une corvée." } },
-    { "id": "p031", "category": "romance", "spiceLevel": 2, "text": { "es": "Yo nunca nunca he ensayado mentalmente qué decir antes de una cita.", "en": "Never have I ever rehearsed what to say in my head before a date.", "fr": "Je n’ai jamais répété dans ma tête ce que j’allais dire avant un rendez-vous galant." } },
-    { "id": "p032", "category": "romance", "spiceLevel": 2, "text": { "es": "Yo nunca nunca he enviado un mensaje coqueto y me he arrepentido enseguida.", "en": "Never have I ever sent a flirty message and regretted it right away.", "fr": "Je n’ai jamais envoyé un message de flirt avant de le regretter aussitôt." } },
-    { "id": "p033", "category": "romance", "spiceLevel": 2, "text": { "es": "Yo nunca nunca he releído varias veces un mensaje buscando un significado oculto.", "en": "Never have I ever reread a message several times looking for a hidden meaning.", "fr": "Je n’ai jamais relu un message plusieurs fois pour y chercher un sous-entendu." } },
-    { "id": "p034", "category": "romance", "spiceLevel": 2, "text": { "es": "Yo nunca nunca me he sentido atraído por alguien de mi grupo de amistades sin decírselo.", "en": "Never have I ever had a crush on someone in my friend group and kept it to myself.", "fr": "Je n’ai jamais craqué pour une personne de mon groupe d’amis sans le lui avouer." } },
-    { "id": "p035", "category": "romance", "spiceLevel": 2, "text": { "es": "Yo nunca nunca he perdido la compostura cuando alguien que me gustaba empezó a hablarme.", "en": "Never have I ever lost my cool when someone I liked started talking to me.", "fr": "Je n’ai jamais perdu mes moyens quand une personne qui me plaisait est venue me parler." } },
-    { "id": "p036", "category": "bold", "spiceLevel": 2, "text": { "es": "Yo nunca nunca he bailado como si nadie me mirara y luego he descubierto que alguien me estaba grabando.", "en": "Never have I ever danced like nobody was watching, then discovered someone was recording me.", "fr": "Je n’ai jamais dansé comme si personne ne me regardait avant de découvrir qu’on me filmait." } },
-    { "id": "p037", "category": "bold", "spiceLevel": 3, "text": { "es": "Yo nunca nunca he enviado un mensaje con doble sentido que se entendió de una manera totalmente distinta.", "en": "Never have I ever sent a suggestive message that was understood in a completely different way.", "fr": "Je n’ai jamais envoyé un message à double sens qui a été compris tout autrement." } },
-    { "id": "p038", "category": "bold", "spiceLevel": 2, "text": { "es": "Yo nunca nunca he buscado una excusa para hablar con alguien que me gustaba.", "en": "Never have I ever found an excuse to talk to someone I liked.", "fr": "Je n’ai jamais trouvé une excuse pour aller parler à quelqu’un qui me plaisait." } },
-    { "id": "p039", "category": "bold", "spiceLevel": 3, "text": { "es": "Yo nunca nunca he besado a alguien en una fiesta y después he pensado que debería haberle preguntado su nombre antes.", "en": "Never have I ever kissed someone at a party and then wished I’d asked their name first.", "fr": "Je n’ai jamais embrassé quelqu’un à une fête avant de regretter de ne pas avoir demandé son prénom plus tôt." } },
-    { "id": "p040", "category": "bold", "spiceLevel": 3, "text": { "es": "Yo nunca nunca he enviado un mensaje después de medianoche y a la mañana siguiente me he preguntado por qué lo hice.", "en": "Never have I ever sent a message after midnight and wondered the next morning why I did it.", "fr": "Je n’ai jamais envoyé un message après minuit avant de me demander au matin pourquoi je l’avais fait." } }
+    {
+      "id": "p001",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca me he quedado dormido viendo una película.",
+        "en": "Never have I ever fallen asleep while watching a movie.",
+        "fr": "Je n’ai jamais piqué du nez devant un film."
+      }
+    },
+    {
+      "id": "p002",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he fingido entender una instrucción y luego he pedido que me la expliquen otra vez.",
+        "en": "Never have I ever pretended to understand instructions and then asked someone to explain them again.",
+        "fr": "Je n’ai jamais fait semblant de comprendre une consigne avant de demander à quelqu’un de me l’expliquer à nouveau."
+      }
+    },
+    {
+      "id": "p003",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca me he reído en el momento menos oportuno.",
+        "en": "Never have I ever laughed at the worst possible moment.",
+        "fr": "Je n’ai jamais éclaté de rire au pire moment possible."
+      }
+    },
+    {
+      "id": "p004",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he puesto una alarma para una siesta y me he quedado dormido después de que sonara.",
+        "en": "Never have I ever set an alarm for a nap and slept right through it.",
+        "fr": "Je n’ai jamais programmé un réveil pour une sieste avant de dormir au-delà de l’alarme."
+      }
+    },
+    {
+      "id": "p005",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he buscado mi teléfono mientras lo tenía en la mano.",
+        "en": "Never have I ever looked for my phone while it was in my hand.",
+        "fr": "Je n’ai jamais cherché mon téléphone alors qu’il était dans ma main."
+      }
+    },
+    {
+      "id": "p006",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he comido directamente del envase en vez de servirme una porción.",
+        "en": "Never have I ever eaten straight from the container instead of serving myself a portion.",
+        "fr": "Je n’ai jamais mangé directement dans l’emballage au lieu de me servir une portion."
+      }
+    },
+    {
+      "id": "p007",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he dicho que no tenía hambre y después he picado algo de todos modos.",
+        "en": "Never have I ever said I wasn’t hungry and then snacked anyway.",
+        "fr": "Je n’ai jamais dit que je n’avais pas faim avant de grignoter quand même."
+      }
+    },
+    {
+      "id": "p008",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he quemado una tostada mientras intentaba prepararla.",
+        "en": "Never have I ever burned toast while trying to make it.",
+        "fr": "Je n’ai jamais brûlé du pain en essayant de le faire griller."
+      }
+    },
+    {
+      "id": "p009",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he probado comida del plato de otra persona sin preguntarle.",
+        "en": "Never have I ever tried food from someone else’s plate without asking.",
+        "fr": "Je n’ai jamais goûté dans l’assiette de quelqu’un sans demander."
+      }
+    },
+    {
+      "id": "p010",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he pedido lo mismo de siempre en un restaurante porque no lograba decidirme.",
+        "en": "Never have I ever ordered my usual dish because I couldn’t make up my mind.",
+        "fr": "Je n’ai jamais commandé mon plat habituel au restaurant parce que je n’arrivais pas à choisir."
+      }
+    },
+    {
+      "id": "p011",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he llegado tarde por confundirme con la hora de una cita.",
+        "en": "Never have I ever been late because I mixed up the time of an appointment.",
+        "fr": "Je n’ai jamais confondu l’heure d’un rendez-vous, ce qui m’a fait arriver en retard."
+      }
+    },
+    {
+      "id": "p012",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca me he perdido en un lugar que ya conocía.",
+        "en": "Never have I ever gotten lost somewhere I already knew.",
+        "fr": "Je n’ai jamais pris le mauvais chemin dans un endroit que je connaissais déjà."
+      }
+    },
+    {
+      "id": "p013",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he llevado de viaje cosas que al final no he usado.",
+        "en": "Never have I ever packed things for a trip that I never ended up using.",
+        "fr": "Je n’ai jamais emporté en voyage des affaires dont je n’ai finalement pas eu besoin."
+      }
+    },
+    {
+      "id": "p014",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he usado un mapa para llegar a un lugar que estaba muy cerca.",
+        "en": "Never have I ever used a map to get somewhere that was really close by.",
+        "fr": "Je n’ai jamais utilisé une carte pour aller à un endroit tout proche."
+      }
+    },
+    {
+      "id": "p015",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he sacado más fotos de la comida que del paisaje durante un viaje.",
+        "en": "Never have I ever taken more photos of the food than the scenery on a trip.",
+        "fr": "Je n’ai jamais pris plus de photos de mon repas que du paysage pendant un voyage."
+      }
+    },
+    {
+      "id": "p016",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he enviado un mensaje en la conversación equivocada.",
+        "en": "Never have I ever sent a message to the wrong chat.",
+        "fr": "Je n’ai jamais envoyé un message dans la mauvaise conversation."
+      }
+    },
+    {
+      "id": "p017",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he dado un me gusta por accidente a una publicación muy antigua mientras miraba un perfil.",
+        "en": "Never have I ever accidentally liked a really old post while looking through someone’s profile.",
+        "fr": "Je n’ai jamais mis un « j’aime » par accident sur une très vieille publication en parcourant le profil de quelqu’un."
+      }
+    },
+    {
+      "id": "p018",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he escrito un mensaje larguísimo y después lo he borrado sin enviarlo.",
+        "en": "Never have I ever written a really long message and then deleted it without sending it.",
+        "fr": "Je n’ai jamais écrit un très long message avant de tout effacer sans l’envoyer."
+      }
+    },
+    {
+      "id": "p019",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he fingido tener mala señal para terminar una llamada.",
+        "en": "Never have I ever pretended to have a bad signal to end a phone call.",
+        "fr": "Je n’ai jamais prétendu avoir une mauvaise connexion pour terminer un appel."
+      }
+    },
+    {
+      "id": "p020",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he buscado mi propio nombre en Internet.",
+        "en": "Never have I ever searched for my own name online.",
+        "fr": "Je n’ai jamais cherché mon propre nom sur Internet."
+      }
+    },
+    {
+      "id": "p021",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he olvidado el nombre de alguien justo después de que se presentara.",
+        "en": "Never have I ever forgotten someone’s name right after they introduced themselves.",
+        "fr": "Je n’ai jamais oublié le prénom de quelqu’un juste après sa présentation."
+      }
+    },
+    {
+      "id": "p022",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he devuelto un saludo que en realidad era para otra persona.",
+        "en": "Never have I ever waved back when someone was actually waving at somebody else.",
+        "fr": "Je n’ai jamais répondu à un salut alors qu’il ne m’était pas destiné."
+      }
+    },
+    {
+      "id": "p023",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he saludado a alguien pensando que lo conocía y luego me he dado cuenta de que no.",
+        "en": "Never have I ever greeted someone because I thought I knew them, then realized I didn’t.",
+        "fr": "Je n’ai jamais salué quelqu’un en pensant le connaître avant de me rendre compte que non."
+      }
+    },
+    {
+      "id": "p024",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he inventado una excusa para evitar un plan al que no quería ir.",
+        "en": "Never have I ever made up an excuse to avoid plans I didn’t want to attend.",
+        "fr": "Je n’ai jamais inventé une excuse pour éviter une sortie à laquelle je n’avais pas envie d’aller."
+      }
+    },
+    {
+      "id": "p025",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he empezado a contar una historia y he olvidado adónde quería llegar.",
+        "en": "Never have I ever started telling a story and forgotten where I was going with it.",
+        "fr": "Je n’ai jamais commencé à raconter une histoire avant d’en oublier le fil."
+      }
+    },
+    {
+      "id": "p026",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca le he hablado a una mascota como si pudiera contestarme.",
+        "en": "Never have I ever talked to a pet as if it could answer me.",
+        "fr": "Je n’ai jamais parlé à un animal comme s’il pouvait me répondre."
+      }
+    },
+    {
+      "id": "p027",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he comido algo a medianoche de pie frente al refrigerador.",
+        "en": "Never have I ever had a midnight snack while standing in front of the fridge.",
+        "fr": "Je n’ai jamais pris un encas à minuit, debout devant le réfrigérateur."
+      }
+    },
+    {
+      "id": "p028",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he visto un episodio antes que la persona con quien estaba viendo la serie.",
+        "en": "Never have I ever watched an episode ahead of the person I was watching the show with.",
+        "fr": "Je n’ai jamais regardé un épisode en avance sans attendre la personne qui regardait la série avec moi."
+      }
+    },
+    {
+      "id": "p029",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he comprado algo solo porque estaba en oferta, aunque no lo necesitara.",
+        "en": "Never have I ever bought something just because it was on sale, even though I didn’t need it.",
+        "fr": "Je n’ai jamais acheté quelque chose simplement parce que c’était en promotion, sans en avoir besoin."
+      }
+    },
+    {
+      "id": "p030",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he fingido no escuchar cuando me pedían que hiciera una tarea de la casa.",
+        "en": "Never have I ever pretended not to hear when someone asked me to do a chore.",
+        "fr": "Je n’ai jamais fait semblant de ne pas entendre quand on me demandait de faire une corvée."
+      }
+    },
+    {
+      "id": "p031",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he ensayado mentalmente qué decir antes de una cita.",
+        "en": "Never have I ever rehearsed what to say in my head before a date.",
+        "fr": "Je n’ai jamais répété dans ma tête ce que j’allais dire avant un rendez-vous galant."
+      }
+    },
+    {
+      "id": "p032",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he enviado un mensaje coqueto y me he arrepentido enseguida.",
+        "en": "Never have I ever sent a flirty message and regretted it right away.",
+        "fr": "Je n’ai jamais envoyé un message de flirt avant de le regretter aussitôt."
+      }
+    },
+    {
+      "id": "p033",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he releído varias veces un mensaje buscando un significado oculto.",
+        "en": "Never have I ever reread a message several times looking for a hidden meaning.",
+        "fr": "Je n’ai jamais relu un message plusieurs fois pour y chercher un sous-entendu."
+      }
+    },
+    {
+      "id": "p034",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca me he sentido atraído por alguien de mi grupo de amistades sin decírselo.",
+        "en": "Never have I ever had a crush on someone in my friend group and kept it to myself.",
+        "fr": "Je n’ai jamais craqué pour une personne de mon groupe d’amis sans le lui avouer."
+      }
+    },
+    {
+      "id": "p035",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he perdido la compostura cuando alguien que me gustaba empezó a hablarme.",
+        "en": "Never have I ever lost my cool when someone I liked started talking to me.",
+        "fr": "Je n’ai jamais perdu mes moyens quand une personne qui me plaisait est venue me parler."
+      }
+    },
+    {
+      "id": "p036",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he bailado como si nadie me mirara y luego he descubierto que alguien me estaba grabando.",
+        "en": "Never have I ever danced like nobody was watching, then discovered someone was recording me.",
+        "fr": "Je n’ai jamais dansé comme si personne ne me regardait avant de découvrir qu’on me filmait."
+      }
+    },
+    {
+      "id": "p037",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he enviado un mensaje con doble sentido que se entendió de una manera totalmente distinta.",
+        "en": "Never have I ever sent a suggestive message that was understood in a completely different way.",
+        "fr": "Je n’ai jamais envoyé un message à double sens qui a été compris tout autrement."
+      }
+    },
+    {
+      "id": "p038",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he buscado una excusa para hablar con alguien que me gustaba.",
+        "en": "Never have I ever found an excuse to talk to someone I liked.",
+        "fr": "Je n’ai jamais trouvé une excuse pour aller parler à quelqu’un qui me plaisait."
+      }
+    },
+    {
+      "id": "p039",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he besado a alguien en una fiesta y después he pensado que debería haberle preguntado su nombre antes.",
+        "en": "Never have I ever kissed someone at a party and then wished I’d asked their name first.",
+        "fr": "Je n’ai jamais embrassé quelqu’un à une fête avant de regretter de ne pas avoir demandé son prénom plus tôt."
+      }
+    },
+    {
+      "id": "p040",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he enviado un mensaje después de medianoche y a la mañana siguiente me he preguntado por qué lo hice.",
+        "en": "Never have I ever sent a message after midnight and wondered the next morning why I did it.",
+        "fr": "Je n’ai jamais envoyé un message après minuit avant de me demander au matin pourquoi je l’avais fait."
+      }
+    },
+    {
+      "id": "p041",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he olvidado el paraguas en el peor día posible.",
+        "en": "Never have I ever forgotten my umbrella on the worst possible day.",
+        "fr": "Je n’ai jamais oublié mon parapluie le pire jour possible."
+      }
+    },
+    {
+      "id": "p042",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he intentado pagar en un lugar donde solo aceptaban efectivo.",
+        "en": "Never have I ever tried to pay somewhere that was cash-only.",
+        "fr": "Je n’ai jamais essayé de payer dans un endroit où seul le liquide était accepté."
+      }
+    },
+    {
+      "id": "p043",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he dejado el agua corriendo más tiempo del debido.",
+        "en": "Never have I ever left the water running way longer than I meant to.",
+        "fr": "Je n’ai jamais laissé couler l’eau beaucoup trop longtemps."
+      }
+    },
+    {
+      "id": "p044",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he perdido un calcetín en la lavadora.",
+        "en": "Never have I ever lost a sock in the laundry.",
+        "fr": "Je n’ai jamais perdu une chaussette dans la machine à laver."
+      }
+    },
+    {
+      "id": "p045",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he intentado abrir un paquete por el lado equivocado.",
+        "en": "Never have I ever tried to open a package from the completely sealed side.",
+        "fr": "Je n’ai jamais essayé d’ouvrir un paquet du mauvais côté."
+      }
+    },
+    {
+      "id": "p046",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he puesto dos alarmas con cinco minutos de diferencia y apagado ambas.",
+        "en": "Never have I ever set two alarms five minutes apart and turned both off.",
+        "fr": "Je n’ai jamais mis deux réveils à cinq minutes d’intervalle et coupé les deux."
+      }
+    },
+    {
+      "id": "p047",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he olvidado el nombre de una película justo al recomendarla.",
+        "en": "Never have I ever forgotten the title of a movie right while recommending it.",
+        "fr": "Je n’ai jamais oublié le titre d’un film en le recommandant."
+      }
+    },
+    {
+      "id": "p048",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he comido palomitas antes de que empezaran los tráileres.",
+        "en": "Never have I ever finished my popcorn before the previews even ended.",
+        "fr": "Je n’ai jamais fini mon pop-corn avant même la fin des bandes-annonces."
+      }
+    },
+    {
+      "id": "p049",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he dicho 'sí' sin haber escuchado la pregunta.",
+        "en": "Never have I ever nodded and said yes without hearing the question.",
+        "fr": "Je n’ai jamais répondu oui sans avoir entendu la question."
+      }
+    },
+    {
+      "id": "p050",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he perdido el mando a distancia estando sentado sobre él.",
+        "en": "Never have I ever lost the TV remote while sitting right on it.",
+        "fr": "Je n’ai jamais cherché la télécommande alors que j’étais assis dessus."
+      }
+    },
+    {
+      "id": "p051",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he intentado cortar algo con un cuchillo sin filo.",
+        "en": "Never have I ever tried to cut something with a completely dull knife.",
+        "fr": "Je n’ai jamais essayé de couper quelque chose avec un couteau sans tranchant."
+      }
+    },
+    {
+      "id": "p052",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he calentado la comida dos veces porque seguía fría.",
+        "en": "Never have I ever microwaved my food twice because I forgot to press start.",
+        "fr": "Je n’ai jamais réchauffé mon plat deux fois par étourderie."
+      }
+    },
+    {
+      "id": "p053",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he confundido el día de la semana al despertarme.",
+        "en": "Never have I ever confused the day of the week right after waking up.",
+        "fr": "Je n’ai jamais confondu le jour de la semaine au réveil."
+      }
+    },
+    {
+      "id": "p054",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he intentado subir por una escalera mecánica que estaba apagada.",
+        "en": "Never have I ever walked up an escalator that was turned off.",
+        "fr": "Je n’ai jamais monté un escalator à l’arrêt comme un escalier."
+      }
+    },
+    {
+      "id": "p055",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he pedido agua con gas pensando que era normal.",
+        "en": "Never have I ever ordered sparkling water thinking it was still.",
+        "fr": "Je n’ai jamais commandé de l’eau gazeuse en croyant que c’était de l’eau plate."
+      }
+    },
+    {
+      "id": "p056",
+      "spiceLevel": 0,
+      "text": {
+        "es": "Yo nunca nunca he intentado tomar una foto con la cámara frontal por error.",
+        "en": "Never have I ever accidentally opened the front camera and startled myself.",
+        "fr": "Je n’ai jamais ouvert la caméra frontale par erreur et sursauté."
+      }
+    },
+    {
+      "id": "p057",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he sido detenido por la policía para una revisión.",
+        "en": "Never have I ever been stopped by the police for a routine check.",
+        "fr": "Je n’ai jamais été contrôlé par la police lors d’un contrôle."
+      }
+    },
+    {
+      "id": "p058",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he estrellado un automóvil contra un bolardo o muro bajo.",
+        "en": "Never have I ever scraped or bumped a car against a post or low wall.",
+        "fr": "Je n’ai jamais accroché une voiture contre un plot ou un muret."
+      }
+    },
+    {
+      "id": "p059",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he entrado colado a un evento sin entrada.",
+        "en": "Never have I ever snuck into an event without a ticket.",
+        "fr": "Je n’ai jamais resquillé pour entrer à un événement sans billet."
+      }
+    },
+    {
+      "id": "p060",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he perdido la maleta en un aeropuerto por ir con prisa.",
+        "en": "Never have I ever left my bag behind at a station or airport in a rush.",
+        "fr": "Je n’ai jamais oublié mon sac dans une gare ou un aéroport par précipitation."
+      }
+    },
+    {
+      "id": "p061",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he recibido una multa por estacionar mal.",
+        "en": "Never have I ever gotten a parking ticket.",
+        "fr": "Je n’ai jamais reçu une amende pour stationnement interdit."
+      }
+    },
+    {
+      "id": "p062",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he hecho una apuesta absurda y perdido.",
+        "en": "Never have I ever lost a ridiculous bet.",
+        "fr": "Je n’ai jamais perdu un pari complètement absurde."
+      }
+    },
+    {
+      "id": "p063",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he olvidado dónde dejé el coche aparcado.",
+        "en": "Never have I ever forgotten where I parked my car.",
+        "fr": "Je n’ai jamais oublié où j’avais garé ma voiture."
+      }
+    },
+    {
+      "id": "p065",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he mentido sobre mi currículum o experiencia.",
+        "en": "Never have I ever exaggerated a skill on my resume.",
+        "fr": "Je n’ai jamais exagéré une compétence sur mon CV."
+      }
+    },
+    {
+      "id": "p066",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he dormido en un transporte público y pasado mi parada.",
+        "en": "Never have I ever slept past my stop on a train or bus.",
+        "fr": "Je n’ai jamais raté mon arrêt en train ou en bus en dormant."
+      }
+    },
+    {
+      "id": "p067",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he roto algo en una tienda y disimulado.",
+        "en": "Never have I ever broken something in a store and pretended I didn’t notice.",
+        "fr": "Je n’ai jamais cassé un truc en magasin et fait semblant de rien."
+      }
+    },
+    {
+      "id": "p069",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he participado en una broma telefónica.",
+        "en": "Never have I ever made a prank call.",
+        "fr": "Je n’ai jamais fait un canular téléphonique."
+      }
+    },
+    {
+      "id": "p070",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he gastado más dinero del previsto en una sola noche.",
+        "en": "Never have I ever blown way more money than planned on a single night.",
+        "fr": "Je n’ai jamais claqué beaucoup plus d’argent que prévu en une soirée."
+      }
+    },
+    {
+      "id": "p071",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he dejado propina gigantesca por error al calcular.",
+        "en": "Never have I ever accidentally left a huge tip because of bad math.",
+        "fr": "Je n’ai jamais laissé un pourboire énorme par erreur de calcul."
+      }
+    },
+    {
+      "id": "p072",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he perdido el pasaporte o DNI antes de salir.",
+        "en": "Never have I ever panicked thinking I lost my ID right before leaving.",
+        "fr": "Je n’ai jamais paniqué en croyant avoir perdu ma pièce d’identité."
+      }
+    },
+    {
+      "id": "p073",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he mentido sobre haber leído un libro o visto una película.",
+        "en": "Never have I ever pretended I’d read a book or watched a classic movie.",
+        "fr": "Je n’ai jamais fait semblant d’avoir lu un livre ou vu un film culte."
+      }
+    },
+    {
+      "id": "p074",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he acabado en una ciudad equivocada por leer mal el billete.",
+        "en": "Never have I ever almost boarded a train to the wrong city.",
+        "fr": "Je n’ai jamais failli monter dans le train pour la mauvaise ville."
+      }
+    },
+    {
+      "id": "p075",
+      "spiceLevel": 1,
+      "text": {
+        "es": "Yo nunca nunca he intentado reparar algo y empeorarlo por completo.",
+        "en": "Never have I ever tried to fix something and made it ten times worse.",
+        "fr": "Je n’ai jamais essayé de réparer un truc et empiré la situation."
+      }
+    },
+    {
+      "id": "p076",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he enviado una foto subida de tono a la persona equivocada.",
+        "en": "Never have I ever sent a spicy photo to the wrong chat.",
+        "fr": "Je n’ai jamais envoyé une photo osée à la mauvaise personne."
+      }
+    },
+    {
+      "id": "p077",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he comprado un juguete sexual y puesto nombre.",
+        "en": "Never have I ever bought a sex toy and given it a name.",
+        "fr": "Je n’ai jamais acheté un sextoy et lui avoir donné un prénom."
+      }
+    },
+    {
+      "id": "p078",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he tenido sexo en un lugar poco convencional.",
+        "en": "Never have I ever hooked up somewhere way too risky.",
+        "fr": "Je n’ai jamais eu un rapport dans un endroit beaucoup trop risqué."
+      }
+    },
+    {
+      "id": "p079",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he fingido un orgasmo para terminar rápido.",
+        "en": "Never have I ever faked an orgasm.",
+        "fr": "Je n’ai jamais simulé un orgasme."
+      }
+    },
+    {
+      "id": "p080",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he usado comida durante un momento íntimo.",
+        "en": "Never have I ever used food during intimacy.",
+        "fr": "Je n’ai jamais utilisé de la nourriture pendant un moment intime."
+      }
+    },
+    {
+      "id": "p081",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he sido interrumpido en el peor momento.",
+        "en": "Never have I ever been interrupted at the worst possible moment.",
+        "fr": "Je n’ai jamais été interrompu au pire moment."
+      }
+    },
+    {
+      "id": "p082",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he tenido un sueño erótico con alguien de este grupo.",
+        "en": "Never have I ever had a steamy dream about someone in this room.",
+        "fr": "Je n’ai jamais fait un rêve torride avec quelqu’un ici."
+      }
+    },
+    {
+      "id": "p083",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he confundido el nombre de mi pareja en la cama.",
+        "en": "Never have I ever said the wrong name in bed.",
+        "fr": "Je n’ai jamais prononcé le mauvais prénom au lit."
+      }
+    },
+    {
+      "id": "p084",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he hecho un striptease desastroso.",
+        "en": "Never have I ever attempted a striptease that turned into a comedy.",
+        "fr": "Je n’ai jamais tenté un striptease qui a tourné au gag."
+      }
+    },
+    {
+      "id": "p085",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he visto contenido para adultos con una pareja.",
+        "en": "Never have I ever watched adult content together with a partner.",
+        "fr": "Je n’ai jamais regardé du contenu pour adultes avec un partenaire."
+      }
+    },
+    {
+      "id": "p086",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he tenido sexo en el agua y descubierto que no era práctico.",
+        "en": "Never have I ever tried hooking up in a pool or ocean and regretted it.",
+        "fr": "Je n’ai jamais essayé dans l’eau et regretté aussitôt."
+      }
+    },
+    {
+      "id": "p087",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he recibido un mensaje hot en medio de una comida familiar.",
+        "en": "Never have I ever gotten a spicy text during a family dinner.",
+        "fr": "Je n’ai jamais reçu un message osé en plein repas de famille."
+      }
+    },
+    {
+      "id": "p088",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he dejado marcas evidentes antes de un evento formal.",
+        "en": "Never have I ever shown up to a formal event with obvious hickeys.",
+        "fr": "Je n’ai jamais arrivé à un événement formel avec des suçons visibles."
+      }
+    },
+    {
+      "id": "p089",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he tenido una cita solo por la tensión sexual.",
+        "en": "Never have I ever gone on a date purely for sexual tension.",
+        "fr": "Je n’ai jamais accepté un rendez-vous uniquement pour l’alchimie."
+      }
+    },
+    {
+      "id": "p090",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he tenido una aventura de una noche.",
+        "en": "Never have I ever had a one-night stand.",
+        "fr": "Je n’ai jamais eu un coup d’un soir."
+      }
+    },
+    {
+      "id": "p091",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he usado esposas o pañuelos de broma.",
+        "en": "Never have I ever tried handcuffs or blindfolds.",
+        "fr": "Je n’ai jamais testé des menottes ou un bandeau."
+      }
+    },
+    {
+      "id": "p092",
+      "spiceLevel": 2,
+      "text": {
+        "es": "Yo nunca nunca he reído a carcajadas en medio de un momento íntimo.",
+        "en": "Never have I ever burst out laughing during an intimate moment.",
+        "fr": "Je n’ai jamais éclaté de rire en plein moment intime."
+      }
+    },
+    {
+      "id": "p093",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he sido la tercera persona en una infidelidad.",
+        "en": "Never have I ever been the other person in an affair.",
+        "fr": "Je n’ai jamais été la tierce personne dans une infidélité."
+      }
+    },
+    {
+      "id": "p094",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he mentido sobre mi estado civil para acostarme con alguien.",
+        "en": "Never have I ever lied about being single to hook up.",
+        "fr": "Je n’ai jamais menti sur mon statut amoureux pour conclure."
+      }
+    },
+    {
+      "id": "p095",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he tenido un lío con la expareja de un amigo cercano.",
+        "en": "Never have I ever hooked up with a close friend’s ex.",
+        "fr": "Je n’ai jamais couché avec l’ex d’un ami proche."
+      }
+    },
+    {
+      "id": "p096",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he guardado un secreto que habría arruinado una relación.",
+        "en": "Never have I ever kept a secret that would have ended a marriage.",
+        "fr": "Je n’ai jamais gardé un secret qui aurait brisé un couple."
+      }
+    },
+    {
+      "id": "p097",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he sido pillado en pleno acto por los suegros o familia.",
+        "en": "Never have I ever been walked in on by in-laws or family.",
+        "fr": "Je n’ai jamais été surpris par la belle-famille ou des proches."
+      }
+    },
+    {
+      "id": "p098",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he inventado una emergencia familiar para cubrir una infidelidad.",
+        "en": "Never have I ever faked a family emergency to cover up a hookup.",
+        "fr": "Je n’ai jamais inventé une urgence familiale pour couvrir un écart."
+      }
+    },
+    {
+      "id": "p099",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he tenido un encuentro íntimo en el lugar de trabajo.",
+        "en": "Never have I ever hooked up at the workplace.",
+        "fr": "Je n’ai jamais eu une aventure sur mon lieu de travail."
+      }
+    },
+    {
+      "id": "p100",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he tenido un trío con personas que se odiaban.",
+        "en": "Never have I ever had a threesome with people who couldn’t stand each other.",
+        "fr": "Je n’ai jamais fait un plan à trois avec des gens qui se détestaient."
+      }
+    },
+    {
+      "id": "p101",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he cobrado o pagado por compañía íntima.",
+        "en": "Never have I ever paid for or been paid for intimate company.",
+        "fr": "Je n’ai jamais payé ou été payé pour de la compagnie intime."
+      }
+    },
+    {
+      "id": "p102",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he tenido una cita a ciegas que terminó en escándalo.",
+        "en": "Never have I ever had a blind date that turned into a public scene.",
+        "fr": "Je n’ai jamais fait un rendez-vous à l’aveugle qui a tourné au scandale."
+      }
+    },
+    {
+      "id": "p103",
+      "spiceLevel": 3,
+      "text": {
+        "es": "Yo nunca nunca he coqueteado con la pareja de mi jefe.",
+        "en": "Never have I ever flirted heavily with my boss’s partner.",
+        "fr": "Je n’ai jamais dragé ouvertement le partenaire de mon patron."
+      }
+    }
   ]
 }

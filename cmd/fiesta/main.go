@@ -11,9 +11,10 @@ import (
 
 func main() {
 	addr := flag.String("addr", ":8080", "dirección HTTP (usa :8080 para acceso desde la red local)")
+	pendingFile := flag.String("pending-file", "games/yo-nunca-nunca/frases-pendientes.json", "archivo JSON para frases enviadas por usuarios")
 	flag.Parse()
 
-	handler, err := yonuncanunca.NewHandler()
+	handler, err := yonuncanunca.NewHandler(*pendingFile)
 	if err != nil {
 		log.Fatalf("cargar Yo nunca nunca: %v", err)
 	}

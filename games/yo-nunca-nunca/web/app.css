@@ -131,7 +131,6 @@ h1 {
   font-weight: 600;
 }
 
-.field:first-child { grid-column: 1 / -1; }
 
 select {
   width: 100%;
@@ -172,12 +171,12 @@ select:focus-visible, button:focus-visible {
 
 .prompt-meta {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: flex-start;
   gap: 8px;
 }
 
-.category-badge, .spice-badge {
+.spice-badge {
   display: inline-flex;
   align-items: center;
   min-height: 27px;
@@ -187,8 +186,8 @@ select:focus-visible, button:focus-visible {
   font-weight: 700;
 }
 
-.category-badge { color: var(--green-dark); background: #e7eee2; }
 .spice-badge { color: #70442d; background: #f5e3d6; }
+.spice-badge[hidden] { display: none; }
 .spice-badge[data-level="3"] { color: #782d44; background: #f5dce4; }
 
 .phrase {
@@ -200,12 +199,6 @@ select:focus-visible, button:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.phrase-id {
-  min-height: 1em;
-  margin: 0;
-  color: #788078;
-  font-size: .68rem;
-}
 
 .draw-button {
   display: flex;
@@ -226,6 +219,23 @@ select:focus-visible, button:focus-visible {
 }
 
 .draw-button:hover:not(:disabled) { background: var(--green-dark); }
+.ban-button {
+  display: block;
+  margin: 5px auto 0;
+  padding: 9px 12px;
+  border: 0;
+  color: #80534e;
+  background: transparent;
+  font-size: .78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #d4bcb5;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ban-button:hover:not(:disabled) { color: #642f2b; }
+.ban-button:disabled { opacity: .45; cursor: not-allowed; }
 .draw-button:active:not(:disabled) { transform: translateY(1px); }
 .draw-button:disabled { opacity: .62; cursor: wait; }
 .button-arrow { font-size: 1.35rem; line-height: 1; }
@@ -236,6 +246,8 @@ select:focus-visible, button:focus-visible {
   color: #9a3c39;
   font-size: .78rem;
 }
+.feedback.is-success { color: var(--green-dark); }
+
 
 .footer {
   display: flex;
@@ -247,12 +259,20 @@ select:focus-visible, button:focus-visible {
 }
 
 .footer-dot { color: #a0a399; }
+.footer-action {
+  margin-left: auto;
+  color: #657267;
+  text-decoration: underline;
+  text-decoration-color: #c0c8bc;
+  text-underline-offset: 3px;
+}
+
+.footer-action:hover { color: var(--green-dark); }
 
 @media (min-width: 600px) {
   .shell { padding-top: 26px; padding-bottom: 28px; }
   .intro { padding-top: 48px; }
-  .settings { grid-template-columns: repeat(3, 1fr); }
-  .field:first-child { grid-column: auto; }
+  .settings { grid-template-columns: repeat(2, 1fr); }
   .prompt-card { min-height: 270px; padding: 25px; }
 }
 

@@ -6,10 +6,13 @@ import (
 	"errors"
 	"io"
 	"io/fs"
+	"log"
 	"math/rand/v2"
 	"net/http"
+	"path/filepath"
 	"strings"
 	"sync"
+	"unicode/utf8"
 )
 
 //go:embed frases.json
@@ -23,10 +26,8 @@ type catalog struct {
 	SchemaVersion   int          `json:"schemaVersion"`
 	Name            translations `json:"name"`
 	DefaultLanguage string       `json:"defaultLanguage"`
-	DefaultCategory string       `json:"defaultCategory"`
 	DefaultMaxSpice int          `json:"defaultMaxSpice"`
 	SpiceLevels     []spiceLevel `json:"spiceLevels"`
-	Categories      []category   `json:"categories"`
 	Phrases         []phrase     `json:"phrases"`
 }
 
@@ -37,28 +38,24 @@ type spiceLevel struct {
 	Labels translations `json:"labels"`
 }
 
-type category struct {
-	ID     string       `json:"id"`
-	Labels translations `json:"labels"`
-}
-
 type phrase struct {
 	ID         string       `json:"id"`
-	Category   string       `json:"category"`
 	SpiceLevel int          `json:"spiceLevel"`
 	Text       translations `json:"text"`
 }
 
 type state struct {
-	Revision      uint64 `json:"revision"`
-	Category      string `json:"category"`
-	MaxSpice      int    `json:"maxSpice"`
-	CurrentPhrase phrase `json:"currentPhrase"`
+	Revision      uint64  `json:"revision"`
+	MaxSpice      int     `json:"maxSpice"`
+	CurrentPhrase *phrase `json:"currentPhrase"`
 }
 
 type drawRequest struct {
-	Category string `json:"category"`
-	MaxSpice int    `json:"maxSpice"`
+	MaxSpice int `json:"maxSpice"`
+}
+type banRequest struct {
+	PhraseID string `json:"phraseId"`
+	Revision uint64 `json:"revision"`
 }
 
 type gameServer struct {
@@ -66,10 +63,13 @@ type gameServer struct {
 	mu      sync.RWMutex
 	state   state
 	used    map[string]struct{}
+	pending *pendingStore
+	bans    *banStore
+	banned  map[string]struct{}
 }
 
-// NewHandler creates the in-memory group game and serves its mobile UI and API.
-func NewHandler() (http.Handler, error) {
+// NewHandler loads the game and pending phrase store, then serves its mobile UI and API.
+func NewHandler(pendingPath string) (http.Handler, error) {
 	var data catalog
 	if err := json.Unmarshal(catalogJSON, &data); err != nil {
 		return nil, err
@@ -77,24 +77,35 @@ func NewHandler() (http.Handler, error) {
 	if err := validateCatalog(data); err != nil {
 		return nil, err
 	}
+	pending, err := newPendingStore(pendingPath)
+	if err != nil {
+		return nil, err
+	}
+	banPath := filepath.Join(filepath.Dir(pendingPath), "frases-baneadas.json")
+	bans, bannedIDs, err := newBanStore(banPath)
+	if err != nil {
+		return nil, err
+	}
 
 	game := &gameServer{
 		catalog: data,
+		pending: pending,
+		bans:    bans,
+		banned:  bannedIDs,
 		used:    make(map[string]struct{}),
 		state: state{
 			Revision: 1,
-			Category: data.DefaultCategory,
 			MaxSpice: data.DefaultMaxSpice,
 		},
 	}
-	eligible := game.eligible(data.DefaultCategory, data.DefaultMaxSpice)
-	game.state.CurrentPhrase = eligible[rand.IntN(len(eligible))]
-	game.used[game.state.CurrentPhrase.ID] = struct{}{}
+	game.state.CurrentPhrase = game.nextPhraseLocked(data.DefaultMaxSpice)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/v1/catalog", game.handleCatalog)
 	mux.HandleFunc("/api/v1/state", game.handleState)
 	mux.HandleFunc("/api/v1/draw", game.handleDraw)
+	mux.HandleFunc("/api/v1/ban", game.handleBan)
+	mux.HandleFunc("/api/v1/submissions", game.handleSubmission)
 	web, err := fs.Sub(webFiles, "web")
 	if err != nil {
 		return nil, err
@@ -111,19 +122,8 @@ func validateCatalog(data catalog) error {
 	if !hasTranslations(data.Name, languages) {
 		return errors.New("game name must be translated into es, en and fr")
 	}
-	if len(data.Phrases) == 0 || len(data.Categories) == 0 || len(data.SpiceLevels) == 0 {
-		return errors.New("catalog must contain phrases, categories and spice levels")
-	}
-
-	categories := make(map[string]struct{}, len(data.Categories))
-	for _, item := range data.Categories {
-		if item.ID == "" || !hasTranslations(item.Labels, languages) {
-			return errors.New("each category needs an id and es/en/fr labels")
-		}
-		if _, exists := categories[item.ID]; exists {
-			return errors.New("duplicate category id: " + item.ID)
-		}
-		categories[item.ID] = struct{}{}
+	if len(data.Phrases) == 0 || len(data.SpiceLevels) == 0 {
+		return errors.New("catalog must contain phrases and spice levels")
 	}
 	levels := make(map[int]struct{}, len(data.SpiceLevels))
 	for _, level := range data.SpiceLevels {
@@ -131,9 +131,6 @@ func validateCatalog(data catalog) error {
 			return errors.New("each spice level needs es/en/fr labels")
 		}
 		levels[level.Value] = struct{}{}
-	}
-	if _, ok := categories[data.DefaultCategory]; !ok && data.DefaultCategory != "all" {
-		return errors.New("default category does not exist")
 	}
 	if _, ok := levels[data.DefaultMaxSpice]; !ok {
 		return errors.New("default spice level does not exist")
@@ -148,9 +145,6 @@ func validateCatalog(data catalog) error {
 			return errors.New("duplicate phrase id: " + item.ID)
 		}
 		phraseIDs[item.ID] = struct{}{}
-		if _, ok := categories[item.Category]; !ok {
-			return errors.New("phrase has an unknown category: " + item.ID)
-		}
 		if _, ok := levels[item.SpiceLevel]; !ok {
 			return errors.New("phrase has an unknown spice level: " + item.ID)
 		}
@@ -167,14 +161,47 @@ func hasTranslations(values translations, languages []string) bool {
 	return true
 }
 
-func (g *gameServer) eligible(categoryID string, maxSpice int) []phrase {
+func (g *gameServer) eligible(maxSpice int) []phrase {
 	items := make([]phrase, 0, len(g.catalog.Phrases))
 	for _, item := range g.catalog.Phrases {
-		if (categoryID == "all" || item.Category == categoryID) && item.SpiceLevel <= maxSpice {
-			items = append(items, item)
+		if item.SpiceLevel <= maxSpice {
+			if _, banned := g.banned[item.ID]; !banned {
+				items = append(items, item)
+			}
 		}
 	}
 	return items
+}
+
+func (g *gameServer) nextPhraseLocked(maxSpice int) *phrase {
+	eligible := g.eligible(maxSpice)
+	if len(eligible) == 0 {
+		return nil
+	}
+	candidates := make([]phrase, 0, len(eligible))
+	for _, item := range eligible {
+		if _, seen := g.used[item.ID]; !seen {
+			candidates = append(candidates, item)
+		}
+	}
+	if len(candidates) == 0 {
+		g.used = make(map[string]struct{})
+		candidates = eligible
+	}
+	if g.state.CurrentPhrase != nil && len(candidates) > 1 {
+		withoutCurrent := make([]phrase, 0, len(candidates)-1)
+		for _, item := range candidates {
+			if item.ID != g.state.CurrentPhrase.ID {
+				withoutCurrent = append(withoutCurrent, item)
+			}
+		}
+		if len(withoutCurrent) > 0 {
+			candidates = withoutCurrent
+		}
+	}
+	selected := candidates[rand.IntN(len(candidates))]
+	g.used[selected.ID] = struct{}{}
+	return &selected
 }
 
 func (g *gameServer) handleCatalog(w http.ResponseWriter, r *http.Request) {
@@ -214,17 +241,6 @@ func (g *gameServer) handleDraw(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	categoryExists := request.Category == "all"
-	for _, item := range g.catalog.Categories {
-		if item.ID == request.Category {
-			categoryExists = true
-			break
-		}
-	}
-	if !categoryExists {
-		writeError(w, http.StatusBadRequest, "invalid-category")
-		return
-	}
 	levelExists := false
 	for _, item := range g.catalog.SpiceLevels {
 		if item.Value == request.MaxSpice {
@@ -238,45 +254,120 @@ func (g *gameServer) handleDraw(w http.ResponseWriter, r *http.Request) {
 	}
 
 	g.mu.Lock()
-	eligible := g.eligible(request.Category, request.MaxSpice)
-	if len(eligible) == 0 {
+	if request.MaxSpice != g.state.MaxSpice {
+		g.used = make(map[string]struct{})
+	}
+	next := g.nextPhraseLocked(request.MaxSpice)
+	if next == nil {
 		g.mu.Unlock()
 		writeError(w, http.StatusUnprocessableEntity, "no-matching-phrases")
 		return
 	}
-	if request.Category != g.state.Category || request.MaxSpice != g.state.MaxSpice {
-		g.used = make(map[string]struct{})
-	}
-	candidates := make([]phrase, 0, len(eligible))
-	for _, item := range eligible {
-		if _, seen := g.used[item.ID]; !seen {
-			candidates = append(candidates, item)
-		}
-	}
-	if len(candidates) == 0 {
-		g.used = make(map[string]struct{})
-		candidates = eligible
-	}
-	if len(candidates) > 1 {
-		withoutCurrent := make([]phrase, 0, len(candidates)-1)
-		for _, item := range candidates {
-			if item.ID != g.state.CurrentPhrase.ID {
-				withoutCurrent = append(withoutCurrent, item)
-			}
-		}
-		if len(withoutCurrent) > 0 {
-			candidates = withoutCurrent
-		}
-	}
-
 	g.state.Revision++
-	g.state.Category = request.Category
 	g.state.MaxSpice = request.MaxSpice
-	g.state.CurrentPhrase = candidates[rand.IntN(len(candidates))]
-	g.used[g.state.CurrentPhrase.ID] = struct{}{}
+	g.state.CurrentPhrase = next
 	current := g.state
 	g.mu.Unlock()
 	writeJSON(w, http.StatusOK, current)
+}
+
+func (g *gameServer) handleBan(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	defer r.Body.Close()
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024))
+	decoder.DisallowUnknownFields()
+	var request banRequest
+	if err := decoder.Decode(&request); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid-json")
+		return
+	}
+	if err := decoder.Decode(&struct{}{}); err != io.EOF {
+		writeError(w, http.StatusBadRequest, "invalid-json")
+		return
+	}
+	if strings.TrimSpace(request.PhraseID) == "" {
+		writeError(w, http.StatusBadRequest, "invalid-phrase-id")
+		return
+	}
+
+	g.mu.Lock()
+	if g.state.CurrentPhrase == nil || g.state.CurrentPhrase.ID != request.PhraseID || g.state.Revision != request.Revision {
+		g.mu.Unlock()
+		writeError(w, http.StatusConflict, "phrase-not-current")
+		return
+	}
+	banned := *g.state.CurrentPhrase
+	if err := g.bans.add(banned); err != nil {
+		g.mu.Unlock()
+		log.Printf("guardar baneo de frase: %v", err)
+		writeError(w, http.StatusInternalServerError, "ban-failed")
+		return
+	}
+	g.banned[banned.ID] = struct{}{}
+	g.state.CurrentPhrase = g.nextPhraseLocked(g.state.MaxSpice)
+	g.state.Revision++
+	current := g.state
+	g.mu.Unlock()
+	writeJSON(w, http.StatusOK, current)
+}
+
+func (g *gameServer) handleSubmission(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	defer r.Body.Close()
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8192))
+	decoder.DisallowUnknownFields()
+	var request struct {
+		Text     string `json:"text"`
+		Language string `json:"language"`
+	}
+	if err := decoder.Decode(&request); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid-json")
+		return
+	}
+	if err := decoder.Decode(&struct{}{}); err != io.EOF {
+		writeError(w, http.StatusBadRequest, "invalid-json")
+		return
+	}
+
+	language := strings.ToLower(strings.TrimSpace(request.Language))
+	switch language {
+	case "es", "en", "fr":
+	default:
+		writeError(w, http.StatusBadRequest, "unsupported-language")
+		return
+	}
+	text := normalizePhrase(request.Text)
+	runeCount := utf8.RuneCountInString(text)
+	if runeCount < 5 {
+		writeError(w, http.StatusUnprocessableEntity, "phrase-too-short")
+		return
+	}
+	if runeCount > 500 {
+		writeError(w, http.StatusRequestEntityTooLarge, "phrase-too-long")
+		return
+	}
+
+	entry, err := g.pending.add(text, language)
+	if errors.Is(err, errDuplicatePendingPhrase) {
+		writeError(w, http.StatusConflict, "duplicate-phrase")
+		return
+	}
+	if err != nil {
+		log.Printf("guardar frase pendiente: %v", err)
+		writeError(w, http.StatusInternalServerError, "save-failed")
+		return
+	}
+	writeJSON(w, http.StatusCreated, struct {
+		ID          string `json:"id"`
+		Status      string `json:"status"`
+		SubmittedAt string `json:"submittedAt"`
+	}{ID: entry.ID, Status: entry.Status, SubmittedAt: entry.SubmittedAt})
 }
 
 func writeJSON(w http.ResponseWriter, status int, value any) {

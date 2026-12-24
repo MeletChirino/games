@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f0e6">
+    <meta name="description" content="Propón una frase para Yo nunca nunca.">
+    <title>Proponer una frase · Yo nunca nunca</title>
+    <link rel="stylesheet" href="/app.css">
+    <link rel="stylesheet" href="/proponer.css">
+    <script src="/proponer.js" defer></script>
+  </head>
+  <body>
+    <main class="shell proposal-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Volver a Yo nunca nunca">
+          <span class="brand-mark" aria-hidden="true">YN</span>
+          <span>Juegos de sobremesa</span>
+        </a>
+        <a class="back-link" href="/" data-i18n="backLink">Volver al juego</a>
+      </header>
+
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow" data-i18n="eyebrow">IDEA PARA EL MAZO</p>
+        <h1 id="title" data-i18n="title">Proponer una frase</h1>
+        <p class="subtitle" data-i18n="description">Una frase en un solo idioma alcanza.</p>
+      </section>
+
+      <section class="proposal-panel">
+        <label class="field">
+          <span data-i18n="pageLanguageLabel">Idioma de esta página</span>
+          <select id="page-language">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+          </select>
+        </label>
+
+        <form id="submission-form" class="proposal-form">
+          <label class="field">
+            <span data-i18n="phraseLanguageLabel">Idioma de la frase</span>
+            <select id="submission-language">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="phraseLabel">Tu frase</span>
+            <textarea id="submission-text" rows="4" minlength="5" maxlength="500" required placeholder="Yo nunca nunca…" data-i18n-placeholder="phrasePlaceholder"></textarea>
+          </label>
+          <p class="proposal-hint" data-i18n="hint">No hace falta traducirla ni ponerle picante. Quedará pendiente de revisión y no aparecerá en el juego todavía.</p>
+          <button class="proposal-button" id="submission-button" type="submit">
+            <span data-i18n="submitButton">Enviar frase</span>
+          </button>
+          <p class="proposal-feedback" id="submission-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
